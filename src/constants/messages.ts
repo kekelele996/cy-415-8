@@ -30,4 +30,5 @@ export const STATUS_MESSAGE_MAP = {
   [ExchangeStatus.ACCEPTED]: '交换已同意，可确认完成',
   [ExchangeStatus.REJECTED]: '交换请求已拒绝',
   [ExchangeStatus.COMPLETED]: '交换流程已完成',
+  [ExchangeStatus.WITHDRAWN]: '交换请求已撤回，物品已恢复可交换',
 };

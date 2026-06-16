@@ -49,5 +49,10 @@ export const useExchangeStore = defineStore('exchanges', {
       this.exchanges = await exchangeApi.list();
       message('交换已完成，双方物品状态已更新', 'success');
     },
+    async withdraw(id: string) {
+      await exchangeApi.withdraw(id);
+      this.exchanges = await exchangeApi.list();
+      message('交换请求已撤回，物品已恢复可交换', 'success');
+    },
   },
 });

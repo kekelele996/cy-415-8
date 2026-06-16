@@ -56,10 +56,17 @@ export const exchangeApi = {
       await itemApi.setStatus(current.from_item_id, ItemStatus.EXCHANGED);
       await itemApi.setStatus(current.to_item_id, ItemStatus.EXCHANGED);
     }
+    if (status === ExchangeStatus.WITHDRAWN) {
+      await itemApi.setStatus(current.from_item_id, ItemStatus.AVAILABLE);
+    }
     await storage.set(
       STORAGE_KEYS.exchanges,
       exchanges.map((item) => (item.id === id ? nextExchange : item)),
     );
     return nextExchange;
+  },
+
+  async withdraw(id: string): Promise<Exchange> {
+    return this.transition(id, ExchangeStatus.WITHDRAWN);
   },
 };

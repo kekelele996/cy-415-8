@@ -29,6 +29,9 @@
         <button v-if="exchange.status === ExchangeStatus.ACCEPTED" type="button" @click="$emit('complete', exchange.id)">
           完成
         </button>
+        <button v-if="canWithdraw" type="button" class="btn-withdraw" @click="$emit('withdraw', exchange.id)">
+          撤回
+        </button>
       </div>
     </footer>
   </article>
@@ -54,6 +57,7 @@ defineEmits<{
   accept: [id: string];
   reject: [id: string];
   complete: [id: string];
+  withdraw: [id: string];
 }>();
 
 const authStore = useAuthStore();
@@ -65,5 +69,10 @@ const canOperate = computed(
   () =>
     authStore.currentUser?.id === props.exchange.to_user_id ||
     (authStore.currentUser?.id === props.exchange.from_user_id && props.exchange.status === ExchangeStatus.ACCEPTED),
+);
+const canWithdraw = computed(
+  () =>
+    authStore.currentUser?.id === props.exchange.from_user_id &&
+    props.exchange.status === ExchangeStatus.PENDING,
 );
 </script>

@@ -12,6 +12,7 @@
       <span>待确认 {{ stats.pending }}</span>
       <span>已同意 {{ stats.accepted }}</span>
       <span>已完成 {{ stats.completed }}</span>
+      <span>已撤回 {{ stats.withdrawn }}</span>
     </div>
 
     <div class="segmented">
@@ -35,6 +36,7 @@
         @accept="exchangeStore.accept"
         @reject="exchangeStore.reject"
         @complete="completeExchange"
+        @withdraw="withdrawExchange"
       />
     </div>
     <EmptyState
@@ -76,6 +78,11 @@ const stats = useExchangeStats(() => exchangeStore.exchanges);
 const completeExchange = async (id: string) => {
   await exchangeStore.complete(id);
   itemStore.items = itemStore.items.map((item) => item);
+};
+
+const withdrawExchange = async (id: string) => {
+  await exchangeStore.withdraw(id);
+  await itemStore.hydrate();
 };
 
 void ExchangeStatus.PENDING;
